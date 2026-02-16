@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Uriel Xiter 👑🦎</title>
+
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="manifest.json">
+
+<style>
+
+body{
+background:#000;
+font-family:Arial;
+color:white;
+margin:0;
+text-align:center;
+}
+
+/* LOGO */
+
+.logo{
+width:120px;
+margin-bottom:10px;
+filter:drop-shadow(0 0 15px red);
+}
+
+/* PANEL */
+
+.panel{
+background:#050505;
+margin:20px;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 25px red;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 10px red;}
+50%{box-shadow:0 0 30px red;}
+100%{box-shadow:0 0 10px red;}
+}
+
+h2{
+color:red;
+text-shadow:0 0 15px red;
+}
+
+.status{
+margin-bottom:15px;
+color:red;
+}
+
+/* BOTÕES */
+
+.btn{
+background:#0a0a0a;
+border:2px solid red;
+color:white;
+padding:15px;
+margin:10px;
+border-radius:12px;
+font-size:16px;
+width:90%;
+transition:0.25s;
+}
+
+.btn.on{
+background:red;
+box-shadow:0 0 25px red inset;
+}
+
+.slider{
+width:90%;
+accent-color:red;
+}
+
+/* BOLINHA */
+
+#bubble{
+position:fixed;
+right:15px;
+bottom:20px;
+width:65px;
+height:65px;
+background:red;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+box-shadow:0 0 25px red;
+z-index:999;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="panel" id="panel">
+
+<img src="logo.png" class="logo">
+
+<h2>Uriel Xiter 👑🦎</h2>
+
+<div class="status">
+🔥 <span id="users">1957</span> usando o painel agora
+<br>
+<span id="datahora"></span>
+</div>
+
+<h3>Auxílio 70% HS Uriel Xiter</h3>
+
+<button class="btn" onclick="toggle(this)">Ativar Auxílio</button>
+<button class="btn" onclick="toggle(this)">Ativar HS 70%</button>
+<button class="btn" onclick="toggle(this)">Ativar AIM Bot Legit</button>
+<button class="btn" onclick="toggle(this)">Ativar Mira Grudante</button>
+<button class="btn" onclick="toggle(this)">Aimlock 70 %</button>
+
+<p>DPI: <span id="dpiValor">500</span></p>
+<input type="range" min="0" max="1000" value="500"
+class="slider"
+oninput="dpiValor.innerText=this.value">
+
+<p>FOV: <span id="fovValor">50</span></p>
+<input type="range" min="0" max="100" value="50"
+class="slider"
+oninput="fovValor.innerText=this.value">
+
+<br>
+
+<button class="btn" onclick="abrirFF()">ABRIR FREE FIRE</button>
+<button class="btn" onclick="instalar()">Instalar Painel no Dispositivo</button>
+
+</div>
+
+<div id="bubble">🔥</div>
+
+<script>
+
+function vibrar(){
+if(navigator.vibrate) navigator.vibrate(40);
+}
+
+function toggle(el){
+el.classList.toggle("on");
+if(el.classList.contains("on")){
+el.innerText += " ✔ ON";
+}else{
+el.innerText = el.innerText.replace(" ✔ ON","");
+}
+vibrar();
+}
+
+function abrirFF(){
+window.location.href="intent://#Intent;scheme=freefire;package=com.dts.freefireth;end";
+}
+
+function instalar(){
+alert("Menu navegador > adicionar à tela inicial 🔥");
+}
+
+function atualizarHora(){
+const agora=new Date();
+datahora.innerText=
+agora.toLocaleDateString()+" "+agora.toLocaleTimeString();
+}
+
+setInterval(atualizarHora,1000);
+atualizarHora();
+
+</script>
+
+</body>
+</html>
